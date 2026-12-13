@@ -1,15 +1,19 @@
-# DROBOTZ ROS 2 Jazzy
+# DROBOTZ · ROS 2 rover dashboard
 
-This is the ROS 2 Jazzy reorganization of `try46`. Each runtime responsibility is an independent ROS node in the `drobotz_robot` package. The existing Flask/Socket.IO dashboard and Arduino firmware are retained, but all robot state and commands cross ROS topics.
+Drive a rover from a web browser, watch its camera feed and inspect sensor readings as ROS 2 messages. The same dashboard works with an Arduino rover or a Gazebo simulation.
 
-For a plain-language explanation of the ROS 2 nodes, topics, hardware flow, and control modes, see [PROGRAM_GUIDE.md](PROGRAM_GUIDE.md).
+**Start in simulation** · [Gazebo walkthrough](GAZEBO_SIM_GUIDE.md)  
+**Follow a command** · [Node and hardware guide](PROGRAM_GUIDE.md)  
+**Inspect the code** · [ROS 2 nodes](ros2_ws/src/drobotz_robot/drobotz_robot/nodes) · [Dashboard](ros2_ws/src/drobotz_robot/web) · [Firmware](ros2_ws/src/drobotz_robot/firmware/car_latest.ino)
 
-For details on the included Gazebo Sim robot, dashboard integration, and launch file, see [GAZEBO_SIM_GUIDE.md](GAZEBO_SIM_GUIDE.md).
+## How it works
+
+The Flask and Socket.IO dashboard bridges browser events and ROS 2 topics. A hardware node passes commands to the rover. In simulation, a separate node connects the same control flow to Gazebo. Camera, monitoring and obstacle avoidance run in their own nodes.
 
 ## Project layout
 
 ```text
-try47/
+multi-robot-dashboard/
 ├── data/                          # Runtime recordings and JSONL sensor logs
 ├── requirements.txt               # Dashboard and hardware Python dependencies
 ├── requirements-ai.txt            # Optional YOLO object-detection dependencies
@@ -43,7 +47,8 @@ contain spaces.
 Use the system Python that matches ROS 2 Jazzy, or a virtual environment that can see ROS's system packages:
 
 ```bash
-cd ~/Downloads/try47
+git clone https://github.com/arjun-chandroth/multi-robot-dashboard.git
+cd multi-robot-dashboard
 export DROBOTZ_DATA_DIR="$PWD/data"
 source /opt/ros/jazzy/setup.bash
 python3 -m venv --system-site-packages .venv
